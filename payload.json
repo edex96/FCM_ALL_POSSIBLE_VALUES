@@ -1,0 +1,136 @@
+{
+  "name": "string", // output only
+  "data": "object",
+  "notification": {
+    "title": "string",
+    "body": "string",
+    "image": "string" // Contains the URL of an image that is going to be downloaded on the device and displayed in a notification. JPEG, PNG, BMP have full support across platforms. Animated GIF and video only work on iOS. WebP and HEIF have varying levels of support across platforms and platform versions. Android has 1MB image size limit
+  },
+  "android": {
+    "collapse_key": "string", // A maximum of 4 different collapse keys is allowed at any given time.
+    "priority": "enum (AndroidMessagePriority)", // NORMAL for data message HIGH for push message
+    "ttl": "string", // "3.5s" The maximum time to live supported is 4 weeks, and the default value is 4 weeks if not set. Set it to 0 if want to send the message immediately.
+    "restricted_package_name": "string", // to be absolutely sure only the intended app receives the notification
+    "data": {
+      "string": "string"
+    },
+    "notification": {
+      "title": "string", // overrides parent
+      "body": "string", // overrides parent
+      "icon": "string", // Sets the notification icon to myicon for drawable resource myicon. If you don't send this key in the request, FCM displays the launcher icon specified in your app manifest.
+      "color": "string", // notification's icon color in this format: #rrggbb
+      "sound": "string", // "default" or sound filename in /res/raw/
+      "tag": "string", // Identifier used to replace existing notifications in the notification drawer
+      "click_action": "string", // If specified, an activity with a matching intent filter is launched when a user clicks on the notification.
+      "body_loc_key": "string",
+      "body_loc_args": ["string"],
+      "title_loc_key": "string",
+      "title_loc_args": ["string"],
+      "channel_id": "string",
+      "ticker": "string",
+      "sticky": "boolean", // When set to true, the notification persists even when the user clicks it.
+      "event_time": "string", //  Notifications in the panel are sorted by this time  Uses RFC 3339, where generated output will always be Z-normalized and uses 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: "2014-10-02T15:01:23Z", "2014-10-02T15:01:23.045123456Z" or "2014-10-02T15:01:23+05:30"
+      "local_only": "boolean", // Set whether or not this notification is relevant only to the current device. Some notifications can be bridged to other devices for remote display, such as a Wear OS watch. This hint can be set to recommend this notification not be bridged.
+      "notification_priority": "enum (NotificationPriority)", // PRIORITY_UNSPECIFIED PRIORITY_MIN PRIORITY_LOW PRIORITY_DEFAULT PRIORITY_HIGH PRIORITY_MAX if not specified PRIORITY_DEFAULT is used. An indication of how much of the user's attention should be consumed by this notification This priority is processed by the client after the message has been delivered, whereas AndroidMessagePriority is an FCM concept that controls when the message is delivered.
+      "default_sound": "boolean",
+      "default_vibrate_timings": "boolean",
+      "default_light_settings": "boolean",
+      "vibrate_timings": ["string"],
+      "visibility": "enum (Visibility)", // VISIBILITY_UNSPECIFIED PRIVATE PUBLIC SECRET if not specified PRIVATE is used
+      "notification_count": "integer",
+      "light_settings": {
+        "color": {
+          "red": "number", // 0.0~1.0
+          "green": "number", // 0.0~1.0
+          "blue": "number", // 0.0~1.0
+          "alpha": "number" // 0.0~1.0
+        },
+        "light_on_duration": "string", // 3.5s
+        "light_off_duration": "string" // 3.5s
+      },
+      "image": "string", // overrides parent
+      "proxy": "enum (Proxy)" // PROXY_UNSPECIFIED ALLOW DENY IF_PRIORITY_LOWERED if not specified IF_PRIORITY_LOWERED is used
+    },
+    "fcm_options": {
+      "analytics_label": "string" // Label associated with the message's analytics data.
+    },
+    "direct_boot_ok": "boolean"
+  },
+  "webpush": {
+    "headers": {
+      "TTL": "15"
+    },
+    "data": "object", // overrides parent
+    "notification": "object", // overrides parent
+    "fcm_options": {
+      "link": "string", // The link to open when the user clicks on the notification
+      "analytics_label": "string"
+    }
+  },
+  "apns": {
+    // The backend sets a default value for apns-expiration of 30 days and a default value for apns-priority of 10 if not explicitly set.
+    "headers": {
+      "authorization": "string",
+      "apns-id": "string", // e.g. eabeae54-14a8-11e5-b60b-1697f925ec7b
+      // https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns
+      "apns-push-type": "string", // alert background complication controls fileprovider liveactivity location mdm pushtotalk voip widgets
+      "apns-expiration": "integer", //
+      "apns-priority": "integer", // 0~10
+      "apns-topic": "string" // app bundle id e.g. com.verisay.und
+    },
+    // https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification
+    // APNs refuses a notification if the total size of its payload exceeds 5120 bytes for voip 4096 bytes for others
+    "payload": {
+      "aps": {
+        "alert": {
+          "title": "string",
+          "subtitle": "string",
+          "body": "string",
+          "launch-image": "string", // The name of the launch image file to display. If the user chooses to launch your app, the contents of the specified image or storyboard file are displayed instead of your app’s normal launch image.
+          "title-loc-key": "string", // The key for a localized title string. Specify this key instead of the title key to retrieve the title from your app’s Localizable.strings files.
+          "title-loc-args": ["string"], // An array of strings containing replacement values for variables in your title string. Each %@ character in the string specified by the title-loc-key is replaced by a value from this array. The first item in the array replaces the first instance of the %@ character in the string, the second item replaces the second instance, and so on.
+          "subtitle-loc-key": "string", 
+          "subtitle-loc-args": ["string"], 
+          "loc-key": "string", // "GAME_PLAY_REQUEST_FORMAT",
+          "loc-args": ["string"] // [ "Shelly", "Rick"]
+        },
+        "category": "string", // e.g. GAME_INVITATION The notification’s type. This string must correspond to the identifier of one of the UNNotificationCategory objects you register at launch time  https://developer.apple.com/documentation/usernotifications/unnotificationcategory
+        "badge": "integer", // 9
+        "sound_": "string", // for critical alerts use dictionary for regular use string. "default" "bingbong.aiff" "sound.caf" supported audio formats: Linear PCM, MA4 (IMA/ADPCM), µLaw, aLaw supported packages: aiff, wav, caf and must be less than 30 seconds otherwise "default" is played, on macos to convert to caff use "afconvert"
+        "sound": {
+          "critical": "integer", // Set to 1 to enable the critical alert.
+          "name": "string", // default or name of the sound file
+          "volume": "number" // 0~1
+        },
+        "thread-id": "string", // An app-specific identifier for grouping related notifications
+        "content-available": "integer", // 1 or 0 The background notification flag. To perform a silent background update, specify the value 1 and don’t include the alert, badge, or sound keys in your payload
+        "mutable-content": "integer", // 1 or 0 The notification service app extension flag. If the value is 1, the system passes the notification to your notification service app extension before delivery
+        "target-content-id": "string", // The identifier of the window brought forward. The value of this key will be populated on the UNNotificationContent object created from the push payload
+        "interruption-level": "string", // The importance and delivery timing of a notification. The string values “passive”, “active”, “time-sensitive”, or “critical” correspond to the UNNotification
+        "relevance-score": "number", // The relevance score, a number between 0 and 1, that the system uses to sort the notifications from your app. The highest score gets featured in the notification summary
+        "filter-criteria": "string", // The criteria the system evaluates to determine if it displays the notification in the current Focus
+        "stale-date": "number", // The UNIX timestamp that represents the date at which a Live Activity becomes stale, or out of date
+        "content-state": {}, // The updated or final content for a Live Activity. The content of this dictionary must match the data you describe with your custom ActivityAttributes implementation.
+        "timestamp": "number", // The UNIX timestamp that marks the time when you send the remote notification that updates or ends a Live Activity. For more information, see Updating and ending your Live Activity with ActivityKit push notification
+        "event": "string", // The string that describes whether you start, update, or end an ongoing Live Activity with the remote push notification. To start the Live Activity, use start. To update the Live Activity, use update. To end the Live Activity, use end. For more information, see Updating and ending your Live Activity with ActivityKit push notifications.
+        "dismissal-date": "number", // The UNIX timestamp that represents the date at which the system ends a Live Activity and removes it from the Dynamic Island and the Lock Screen. For more information, see Updating and ending your Live Activity with ActivityKit push notifications.
+        "attributes-type": "string", // A string you use when you start a Live Activity with a remote push notification. It must match the name of the structure that describes the dynamic data that appears in a Live Activity. For more information, see Updating and ending your Live Activity with ActivityKit push notifications.
+        "attributes": {} // The dictionary that contains data you pass to a Live Activity that you start with a remote push notification. For more information, see Updating and ending your Live Activity with ActivityKit push notifications.
+      },
+      "gameID": "12345678" // a custom data more key value cvan be added below
+    },
+    "fcm_options": {
+      "analytics_label": "string",
+      "image": "string" // overrides parent
+    },
+    "live_activity_token": "string"
+  },
+  "fcm_options": {
+    "analytics_label": "string"
+  },
+  // Union field target. Required. Input only. Target to send a message to. target can be only one of the following:
+  "token": "string",
+  "topic": "string",
+  "condition": "string"
+  // End of list of possible types for union field target.
+}
